@@ -1,0 +1,29 @@
+{
+  "name": "todo",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev:api-gateway": "npm run dev -w @todo/api-gateway",
+    "dev:auth-express": "npm run dev -w @todo/auth-express",
+    "dev:user-express": "npm run dev -w @todo/user-express",
+    "dev:todo-express": "npm run dev -w @todo/todo-express",
+    "dev:upload-express": "npm run dev -w @todo/upload-express",
+    "dev:web-client": "npm run dev -w @todo/web-client",
+    "dev": "concurrently \"npm run dev:api-gateway\" \"npm run dev:auth-express\" \"npm run dev:user-express\" \"npm run dev:todo-express\" \"npm run dev:upload-express\" \"npm run dev:web-client\""
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "workspaces": [
+    "server",
+    "common",
+    "clients/*",
+    "infrastructure/express/*"
+  ],
+  "devDependencies": {
+    "concurrently": "^8.2.1",
+    "nodemon": "^3.0.1"
+  }
+}

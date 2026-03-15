@@ -1,0 +1,25 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "CommonJS",
+    "moduleResolution": "node",
+    "declaration": true,
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "composite": true,
+    "baseUrl": ".",
+    "paths": {
+      "@todo/common": ["./common"],
+      "@todo/auth-server": ["./server/auth"],
+      "@todo/todo-server": ["./server/todo"],
+      "@todo/upload-server": ["./server/upload"],
+      "@todo/user-server": ["./server/user"]
+    }
+  },
+  "exclude": [
+    "node_modules",
+    "dist"
+  ]
+}
