@@ -1,8 +1,9 @@
 import axios from 'axios';
+import type { Todo } from '@todo/common';
 
-const api = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL || 'http://localhost:3000/api/v1'
-});
+const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://localhost:3000/api/v1';
+
+const api = axios.create({ baseURL: API_BASE });
 
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem('token');
@@ -12,9 +13,6 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
-const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://localhost:3000/api/v1';
-
-import type { Todo } from '@todo/common';
 
 export const getTodos = async (): Promise<Todo[]> => {
   const res = await api.get(`/todo`);
