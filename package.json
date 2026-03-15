@@ -10,7 +10,8 @@
     "dev:todo-express": "npm run dev -w @todo/todo-express",
     "dev:upload-express": "npm run dev -w @todo/upload-express",
     "dev:web-client": "npm run dev -w @todo/web-client",
-    "dev": "concurrently \"npm run dev:api-gateway\" \"npm run dev:auth-express\" \"npm run dev:user-express\" \"npm run dev:todo-express\" \"npm run dev:upload-express\" \"npm run dev:web-client\""
+    "dev": "concurrently \"npm run dev:api-gateway\" \"npm run dev:auth-express\" \"npm run dev:user-express\" \"npm run dev:todo-express\" \"npm run dev:upload-express\" \"npm run dev:web-client\"",
+    "migrate": "npm run migrate -w @todo/server"
   },
   "keywords": [],
   "author": "",

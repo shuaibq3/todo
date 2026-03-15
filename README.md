@@ -29,14 +29,34 @@ This project is a task management system that allows users to create, update, de
 ### Installation
 
 1. Clone the repository:
+
    ```bash
    git clone <repository-url>
    cd todo
    ```
 
 2. Install dependencies:
+
    ```bash
    npm install
+   ```
+
+3. **Environment Configuration**:
+   Create the environment variable files for both the server and client using the provided examples:
+
+   ```bash
+   # Server (core services)
+   cp server/.env.example server/.env
+
+   # Web Client
+   cp clients/web/.env.example clients/web/.env
+   ```
+
+4. **Database Setup**:
+   Initialize the SQLite database and run migration scripts:
+
+   ```bash
+   npm run migrate
    ```
 
 ### Running the Application

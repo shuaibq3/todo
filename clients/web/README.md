@@ -25,6 +25,14 @@ The React-based frontend for the Todo application.
 
 Ensure you have installed the root dependencies from the project root.
 
+### Environment Configuration
+
+Create a `.env` file in this directory with the backend API URL:
+
+```bash
+cp .env.example .env
+```
+
 ### Development
 
 Run the web client in development mode:

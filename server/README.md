@@ -33,3 +33,11 @@ Copy `.env.example` to `.env` in this directory and configure your settings:
 ```bash
 cp .env.example .env
 ```
+
+## Database Setup
+
+Initialize the database schema by running migrations (requires `ts-node` installed or run via npm):
+
+```bash
+npm run migrate
+```
