@@ -1,10 +1,10 @@
-import { 
-  User as CommonUser, 
-  Todo as CommonTodo, 
-  Attachment as CommonAttachment, 
+import {
+  User as CommonUser,
+  Todo as CommonTodo,
+  Attachment as CommonAttachment,
   CustomField as CommonCustomField,
-  RefreshToken as CommonRefreshToken 
-} from '@todo/common';
+  RefreshToken as CommonRefreshToken
+} from '@todo/common/types';
 
 export type User = CommonUser;
 export type Todo = CommonTodo;

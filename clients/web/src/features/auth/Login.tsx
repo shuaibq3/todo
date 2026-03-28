@@ -3,7 +3,7 @@ import { TextInput, PasswordInput, Button, Paper, Title, Container, Text, Anchor
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import axios from 'axios';
-import type { LoginRequest, LoginResponse } from '@todo/common';
+import type { LoginRequest, LoginResponse } from '@todo/common/types';
 
 export default function Login() {
   const [username, setUsername] = useState('');
@@ -23,7 +23,7 @@ export default function Login() {
       const res = await axios.post<LoginResponse>(`${import.meta.env.VITE_API_BASE_URL || 'http://localhost:3000/api/v1'}/login`, data);
       login(res.data.accessToken, res.data.refreshToken);
       navigate('/');
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
     } catch (err: any) {
       setError(err.response?.data?.error || 'Login failed');
     } finally {
@@ -45,20 +45,20 @@ export default function Login() {
 
       <Paper withBorder shadow="md" p={30} mt={30} radius="md">
         <form onSubmit={handleLogin}>
-          <TextInput 
-            label="Username" 
-            placeholder="Your username" 
-            required 
-            value={username} 
-            onChange={(e) => setUsername(e.target.value)} 
+          <TextInput
+            label="Username"
+            placeholder="Your username"
+            required
+            value={username}
+            onChange={(e) => setUsername(e.target.value)}
           />
-          <PasswordInput 
-            label="Password" 
-            placeholder="Your password" 
-            required 
-            mt="md" 
-            value={password} 
-            onChange={(e) => setPassword(e.target.value)} 
+          <PasswordInput
+            label="Password"
+            placeholder="Your password"
+            required
+            mt="md"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
           />
           {error && <Text c="red" size="sm" mt="sm">{error}</Text>}
           <Button fullWidth mt="xl" type="submit" loading={loading}>

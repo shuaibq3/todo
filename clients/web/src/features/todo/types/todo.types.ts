@@ -1,4 +1,4 @@
-import type { Todo, CustomField, Attachment } from '@todo/common';
+import type { Todo, CustomField, Attachment } from '@todo/common/types';
 
 export type { Todo, CustomField, Attachment };
 
