@@ -2,6 +2,9 @@ import path from 'path';
 import { IDatabase } from './db.interface';
 import { SqliteDatabase } from './sqlite.db';
 import { PostgresDatabase } from './postgres.db';
+import { getProjectRoot } from '@todo/common/utils/pathUtils';
+
+const PROJECT_ROOT = getProjectRoot(__dirname);
 
 export class DatabaseFactory {
   static createDatabase(): IDatabase {
@@ -17,7 +20,8 @@ export class DatabaseFactory {
         return new PostgresDatabase(connectionString);
 
       case 'sqlite':
-        const dbPath = process.env.DB_PATH || path.resolve(__dirname, '../../todo.sqlite');
+        const defaultPath = path.join(PROJECT_ROOT, 'server/todo.sqlite');
+        const dbPath = process.env.DB_PATH || defaultPath;
         return new SqliteDatabase(dbPath);
 
       default:

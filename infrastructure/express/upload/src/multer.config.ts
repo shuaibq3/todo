@@ -1,8 +1,10 @@
 import path from 'path';
 import fs from 'fs';
 import multer from 'multer';
+import { getProjectRoot } from '@todo/common/utils/pathUtils';
 
-export const UPLOAD_DIR = process.env.UPLOAD_DIR || path.join(__dirname, '../../../../../uploads');
+const PROJECT_ROOT = getProjectRoot(__dirname);
+export const UPLOAD_DIR = process.env.UPLOAD_DIR || path.join(PROJECT_ROOT, 'uploads');
 
 if (!fs.existsSync(UPLOAD_DIR)) {
   fs.mkdirSync(UPLOAD_DIR, { recursive: true });
