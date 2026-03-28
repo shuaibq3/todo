@@ -10,7 +10,8 @@
     "ulid": "^2.3.0"
   },
   "scripts": {
-    "migrate": "ts-node database/init-db.ts"
+    "migrate": "ts-node database/init-db.ts",
+    "build": "tsc"
   },
   "devDependencies": {
     "@types/bcryptjs": "^2.4.6",
